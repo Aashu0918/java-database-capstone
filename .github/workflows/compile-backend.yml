@@ -22,8 +22,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Check project files
+        run: |
+          pwd
+          ls -la
+          find . -name pom.xml
+
       - name: Compile backend
         run: |
-          cd app
-          chmod +x mvnw
-          ./mvnw clean compile
+          mvn -B -f app/pom.xml clean compile
